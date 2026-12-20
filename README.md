@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img width="49%" src="profile/cards/stats-light.svg" alt="Sample data — Commits 1,717, PRs 94, Issues 37, Stars 186, Repos 24. Commits, PRs and issues cover the past year. Stars and repos cover public repositories."></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img width="49%" src="profile/cards/languages-light.svg" alt="Sample data — Languages by bytes — TypeScript 43%, JavaScript 24%, Python 14%, CSS 11%, HTML 8%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img width="49%" src="profile/cards/stats-light.svg" alt="Commits 56, PRs 0, Issues 0, Stars 2, Repos 23. Commits, PRs and issues cover the past year. Stars and repos cover public repositories."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img width="49%" src="profile/cards/languages-light.svg" alt="Languages by bytes — JavaScript 38%, TypeScript 30%, PHP 14%, Roff 7%, Python 4%, Other 7%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img width="100%" src="profile/cards/streak-light.svg" alt="Sample data — Contributions 2,094 (Jan 1 – Dec 31, 2025). Current streak 9d (Dec 23 – Dec 31, 2025). Longest streak 28d (Aug 12 – Sep 8, 2025)"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img width="100%" src="profile/cards/streak-light.svg" alt="Contributions 82 (Dec 21, 2025 – Dec 20, 2026). Current streak 0d (No active days). Longest streak 3d (Mar 5 – Mar 7, 2026)"></picture>
 </p>
 
 <p align="center">
