@@ -1,6 +1,6 @@
-import { createHash } from 'node:crypto';
+import { drawAvatar } from './avatar.mjs';
 import { fit, logo, motion, rect, repeat, square } from './svg.mjs';
-import { portrait, nameGrid, sprite, trail } from './pixels.mjs';
+import { nameGrid, sprite, trail } from './pixels.mjs';
 import { languageShares, streaks } from './metrics.mjs';
 
 const num = n => n.toLocaleString('en-US');
@@ -10,32 +10,43 @@ const sampleLabel = ({p,text},sample,width=630) => sample
   ? text(width-36,59,'Sample data',20,p.muted,'end') : '';
 const card = (w,h,alt,body) => ({w,h,alt,body});
 
-export function header(c,config,pixels) {
-  const {text,p} = c, {name,username,location,role} = config;
-  const body = portrait(pixels,p) +
+export function header(c,config,avatar) {
+  const {text,p} = c, {name,username,location,role,portfolio} = config;
+  const site = new URL(portfolio).hostname;
+  const body = drawAvatar(avatar,p) +
     motion(text(423,58,'>_',28,p.cells[3])+text(476,58,'@'+username,25,p.muted),.12,'rise')+
     trail(1053,39,p)+nameGrid(name,p)+
     motion(text(423,331,role,fit(role,810,29)),.72,'rise')+
-    motion(sprite('pin',424,356,3.6,p)+text(464,378,location,24,p.muted),.88,'rise');
-  return card(1280,420,`${name} (@${username}) — ${role} · ${location}`,body);
+    motion(sprite('pin',424,356,3.6,p)+text(464,378,location,fit(location,390,24),p.muted),.88,'rise')+
+    motion(text(1191,378,site,fit(site,320,21),p.cells[4],'end')+
+      `<path d="M1206 377l19-19m-15 0h15v15" fill="none" stroke="${p.cells[4]}" stroke-width="3"/>`,.94,'rise');
+  return card(1280,420,`${name} (@${username}) — ${role} · ${location} · Visit my portfolio`,body);
 }
 
-export function about(c,{about}) {
+const shorten = (value,max) => [...value].length>max ? [...value].slice(0,max-3).join('')+'...' : value;
+
+export function about(c,{username,timeZone},recent) {
   const {text,p} = c;
-  let body = title(c,'person','About me') + text(1240,59,'$ git log --graph',22,p.muted,'end');
-  const head = '(HEAD -> main)';
-  about.forEach(({message,date},i)=>{
-    const hash = createHash('sha1').update(message).digest('hex').slice(0,7);
-    const y = 118+i*54, d = .14+i*.32;
-    if (i) body += motion(rect(50,y-54,4,54,p.cells[2]),d-.26,'draw');
+  const format = new Intl.DateTimeFormat('en-GB',{timeZone,year:'numeric',month:'short',day:'2-digit',
+    hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZoneName:'shortOffset'});
+  let body = title(c,'branch','Recent commits') + text(1240,59,'$ git log --all --graph',22,p.muted,'end');
+  if (!recent.length) return card(1280,163,'No public commits yet',body+text(38,125,'No public commits yet.',23,p.muted));
+  let lines = '', nodes = '';
+  const alt = [];
+  recent.forEach(({sha,repo,branch,message,date},i)=>{
+    const y=115+i*82, d=.12+i*.23;
+    const stamp = format.format(new Date(date)).replace(',','');
+    const project = repo.toLowerCase().startsWith(username.toLowerCase()+'/') ? repo.split('/')[1] : repo;
+    const label = shorten(project+(branch?' / '+branch:''),51);
+    if (i) lines += motion(rect(50,y-82,4,82,p.cells[2]),d-.19,'draw');
     const node = i ? square(43,y-9,18,p.cells[2],3) : square(40,y-12,24,p.cells[3],4)+square(47,y-5,10,p.bg,1);
-    const x = i ? 219 : 430;
-    body += motion(node,d) + motion(text(86,y+8,hash,24,p.cells[4])+
-      (!i ? text(219,y+8,head,23,p.cells[3]) : '')+
-      text(x,y+8,message,fit(message,1032-x,24))+
-      text(1240,y+8,date,22,p.muted,'end'),d,'rise');
+    nodes += motion(node,d) + motion(text(86,y+8,sha.slice(0,7),24,p.cells[4])+
+      text(218,y+8,label,fit(label,692,23))+
+      text(1240,y+8,stamp,20,p.muted,'end')+
+      text(218,y+40,shorten(message,76),22,p.muted),d,'rise');
+    alt.push(`${sha.slice(0,7)} ${label} — ${message} (${stamp})`);
   });
-  return card(1280,116+about.length*54,'About me — '+about.map(a=>a.message+' ('+a.date+')').join('. '),body);
+  return card(1280,112+recent.length*82,'Recent public commits — '+alt.join('. '),body+lines+nodes);
 }
 
 export function stack(c,{stack}) {

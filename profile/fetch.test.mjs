@@ -52,7 +52,7 @@ test('collects all repository and language pages, preserving zero counts and Git
   assert.deepEqual(profile, {
     username: 'example', commits: 11, prs: 3, issues: 0, stars: 5, repos: 2, followers: 9,
     languages: { CSS: 35, HTML: 40 },
-    days: [{ date: '2025-01-04', count: 0, level: 0 }, { date: '2025-01-05', count: 6, level: 4 }],
+    days: [{ date: '2025-01-04', count: 0, level: 0 }, { date: '2025-01-05', count: 6, level: 4 }], recent: [],
   });
 });
 
@@ -60,4 +60,30 @@ test('rejects HTTP failures and partial GraphQL responses', async () => {
   const request = response => fetchProfile('example', 'test-token', async () => response);
   await assert.rejects(request(new Response(null, { status: 403 })), /HTTP 403/);
   await assert.rejects(request(Response.json({ data: {}, errors: [{ message: 'Rate limited' }] })), /Rate limited/);
+});
+
+test('reads all public branch pages, skipping bots and merging shared history', async () => {
+  const pageInfo = endCursor => ({hasNextPage:!!endCursor,endCursor});
+  const commit = (day,name='Meow') => ({
+    oid: String(day).padStart(40,'0'), messageHeadline:'Fix #'+day,
+    committedDate:`2026-01-0${day}T11:00:00Z`, author:{name},
+  });
+  const branch = (name,...nodes) => ({name,target:{history:{nodes}}});
+  const repo = {
+    id:'R',nameWithOwner:'Meow/shop',isFork:false,stargazerCount:1,
+    languages:{edges:[],pageInfo:pageInfo(null)},
+    refs:{nodes:[branch('main',commit(3,'github-actions[bot]'),commit(1))],pageInfo:pageInfo('next')},
+  };
+  const responses = [
+    {user:{followers:{totalCount:1},contributionsCollection:{contributionCalendar:{weeks:[]}},
+      repositories:{nodes:[repo],pageInfo:pageInfo(null)}}},
+    {node:{refs:{nodes:[branch('dev',commit(2),commit(1))],pageInfo:pageInfo(null)}}},
+  ];
+  const profile = await fetchProfile('Meow','test-token',async (_,options)=>{
+    const {query,variables}=JSON.parse(options.body);
+    if (responses.length===2) assert.match(query,/privacy: PUBLIC/);
+    else assert.deepEqual(variables,{id:'R',after:'next'});
+    return Response.json({data:responses.shift()});
+  });
+  assert.deepEqual(profile.recent.map(c=>[c.branch,c.message]),[['dev','Fix #2'],['main','Fix #1']]);
 });

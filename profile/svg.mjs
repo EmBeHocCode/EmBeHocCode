@@ -5,16 +5,14 @@ import * as icons from 'simple-icons';
 
 export const themes = {
   light: {
-    bg:'#FBF3EC', border:'#EAD3CC', ink:'#1E0B0C', muted:'#7A5E5A',
-    cells:['#F1E2DD','#F7C6BF','#F08A80','#E1141A','#9A0B10'],
-    light:true, portrait:['#F7C6BF','#FF9D94','#F56660','#E1141A','#AA0D14','#790A0F','#470509'],
-    shine:'#F7C6BF',
+    bg:'#FAFAFA', border:'#EED8E1', ink:'#251622', muted:'#745665',
+    cells:['#F5EAF0','#FBC9D8','#F886A7','#EA346A','#AA174D'],
+    shine:'#FFBCD2',
   },
   dark: {
-    bg:'#140A0B', border:'#2E1A1C', ink:'#FBF3EC', muted:'#A98F8B',
-    cells:['#24100F','#5A0D12','#9A1218','#E1141A','#FF5A5E'],
-    light:false, portrait:['#390B0F','#6A0D13','#A41218','#E1141A','#FF5A5E','#FF8E8E','#FFC0BF'],
-    shine:'#FFCECA',
+    bg:'#17131B', border:'#3F2636', ink:'#FAFAFA', muted:'#C2A7B5',
+    cells:['#2A1C28','#592039','#A62550','#EA346A','#FF82A8'],
+    shine:'#FFD4E4',
   },
 };
 

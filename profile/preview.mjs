@@ -34,7 +34,7 @@ const server = createServer(async (req,res)=>{
     if (!image && pathname!=='/') {res.writeHead(404).end();return;}
     const content = image ? await readFile(new URL('cards/'+image[1],import.meta.url)) : await preview();
     res.writeHead(200,{'Content-Type':image?'image/svg+xml':'text/html; charset=utf-8',
-      'Cache-Control':'no-store','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; font-src data:"});
+      'Cache-Control':'no-store','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:"});
     res.end(content);
   } catch (error) { res.writeHead(error.code==='ENOENT'?404:500).end('Run npm run render first.'); }
 });

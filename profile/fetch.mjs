@@ -1,8 +1,30 @@
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
+import { branchCommits, fetchActivity, recentCommits } from './activity.mjs';
+import { fetchAvatar } from './avatar.mjs';
 
 const page = 'pageInfo { hasNextPage endCursor }';
 const languageFields = `edges { size node { name } } ${page}`;
+const branchFields = `
+  ${page}
+  nodes {
+    name
+    target {
+      ... on Commit {
+        history(first: 8) {
+          nodes { oid messageHeadline committedDate author { name user { login } } committer { name user { login } } }
+        }
+      }
+    }
+  }`;
+const branchQuery = `
+  query MoreBranches($id: ID!, $after: String!) {
+    node(id: $id) {
+      ... on Repository {
+        refs(first: 20, after: $after, refPrefix: "refs/heads/") { ${branchFields} }
+      }
+    }
+  }`;
 const profileQuery = `
   query Profile($login: String!, $after: String, $first: Boolean!) {
     user(login: $login) {
@@ -19,6 +41,9 @@ const profileQuery = `
         ${page}
         nodes {
           id
+          nameWithOwner
+          isFork
+          refs(first: 20, refPrefix: "refs/heads/") { ${branchFields} }
           stargazerCount
           languages(first: 100) { ${languageFields} }
         }
@@ -53,6 +78,7 @@ export async function fetchProfile(username, token, request = fetch) {
   }
 
   const languages = new Map();
+  let recent = [];
   let stars = 0, repos = 0, after = null, activity, followers;
   do {
     const { user } = await graphql(profileQuery, { login: username, after, first: !after });
@@ -64,6 +90,14 @@ export async function fetchProfile(username, token, request = fetch) {
     for (const repo of user.repositories.nodes) {
       stars += repo.stargazerCount;
       repos++;
+      let refs = repo.refs;
+      while (refs) {
+        recent = recentCommits(recent,branchCommits(username,repo,refs.nodes));
+        const cursor = nextCursor(refs.pageInfo);
+        if (!cursor) break;
+        const {node} = await graphql(branchQuery,{id:repo.id,after:cursor});
+        refs = node.refs;
+      }
       let connection = repo.languages;
       while (true) {
         for (const { node, size } of connection.edges) {
@@ -92,7 +126,7 @@ export async function fetchProfile(username, token, request = fetch) {
     issues: activity.totalIssueContributions,
     stars, repos, followers,
     languages: Object.fromEntries(languages),
-    days,
+    days, recent,
   };
 }
 
@@ -103,7 +137,11 @@ async function main() {
     return;
   }
   const { username } = JSON.parse(await readFile(new URL('./config.json', import.meta.url), 'utf8'));
-  const data = await fetchProfile(username, token);
+  const [data,avatar,events] = await Promise.all([
+    fetchProfile(username,token), fetchAvatar(username), fetchActivity(username,token),
+  ]);
+  data.recent = recentCommits(data.recent,events);
+  data.avatar = avatar.toString('base64');
   const directory = new URL('./data/', import.meta.url);
   await mkdir(directory, { recursive: true });
   // Keep the previous snapshot intact if a request or write fails.

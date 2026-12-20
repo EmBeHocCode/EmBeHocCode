@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { canvas, xml } from './svg.mjs';
-import { portraitPixels } from './pixels.mjs';
+import { fetchAvatar } from './avatar.mjs';
+import { fetchActivity } from './activity.mjs';
 import * as draw from './cards.mjs';
 
 const here = path => new URL(path,import.meta.url);
@@ -12,10 +13,15 @@ try { data=await json('data/github.json'); }
 catch (err) { if (err.code!=='ENOENT') throw err; }
 const sample = !data || data.username!==config.username;
 if (sample) data=await json('sample.json');
-const pixels = await portraitPixels(config.photo);
+// In a local no-token preview only the three statistical cards need sample
+// values. The avatar and recent commits are available publicly via REST.
+const [avatar,recent] = await Promise.all([
+  data.avatar ? Buffer.from(data.avatar,'base64') : fetchAvatar(config.username),
+  data.recent ?? fetchActivity(config.username),
+]);
 const rows = [
-  [['header', c=>draw.header(c,config,pixels)]],
-  [['about', c=>draw.about(c,config)]],
+  [['header', c=>draw.header(c,config,avatar),config.portfolio]],
+  [['about', c=>draw.about(c,config,recent)]],
   [['stack', c=>draw.stack(c,config)]],
   [['stats', c=>draw.stats(c,data,sample)],['languages', c=>draw.languages(c,data,sample)]],
   [['streak', c=>draw.streak(c,data,sample)]],

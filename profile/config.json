@@ -1,18 +1,10 @@
 {
   "username": "EmBeHocCode",
   "name": "Meow",
-  "role": "E-commerce student building AI-powered web apps",
+  "role": "E-Commerce Student & AI-Assisted Builder",
   "location": "Ho Chi Minh City, Vietnam",
-  "photo": {
-    "path": "assets/avatar/grill-avt.png",
-    "crop": { "left": 222, "top": 72, "size": 350 }
-  },
-  "about": [
-    { "message": "Build my GitHub profile with SVG cards", "date": "Now" },
-    { "message": "Learn React and TypeScript by building apps", "date": "Ongoing" },
-    { "message": "Ship a bilingual English study app", "date": "Dec 5, 2026" },
-    { "message": "Join GitHub as EmBeHocCode", "date": "Dec 27, 2025" }
-  ],
+  "portfolio": "https://bio.mieowparadise.io.vn/#about",
+  "timeZone": "Asia/Ho_Chi_Minh",
   "stack": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Bun", "Node.js", "Python", "PHP"],
   "projects": [
     {

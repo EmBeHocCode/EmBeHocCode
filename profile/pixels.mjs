@@ -1,5 +1,3 @@
-import sharp from 'sharp';
-import { fileURLToPath } from 'node:url';
 import { motion, rect, square, repeat } from './svg.mjs';
 
 // Five bits per row, seven rows per glyph.
@@ -44,52 +42,8 @@ export function nameGrid(name,p) {
   return graph + `<g fill="${p.cells[3]}">${lit}</g>`;
 }
 
-export async function portraitPixels(photo) {
-  const source = sharp(fileURLToPath(new URL('../'+photo.path,import.meta.url)));
-  if (photo.crop) {
-    const {left,top,size} = photo.crop;
-    source.extract({left,top,width:size,height:size});
-  }
-  const {data,info} = await source.resize(40,40,{fit:'cover',position:'attention'})
-    .sharpen({sigma:1.1,m1:1,m2:2}).ensureAlpha().raw().toBuffer({resolveWithObject:true});
-  const values = Array.from({length:1600},(_,i)=>{
-    const [r,g,b,a] = data.subarray(i*info.channels,i*info.channels+4);
-    return a<100 ? null : Math.log(10+.299*r+.587*g+.114*b);
-  });
-  // Only remove flat backgrounds connected to a corner. Keep highlights inside the face.
-  const bg = new Set();
-  for (const corner of [0,39,1560,1599]) {
-    const queue = [corner], region = new Set();
-    while (queue.length) {
-      const i = queue.pop();
-      if (region.has(i) || values[i]==null || Math.abs(values[i]-values[corner])>.085) continue;
-      region.add(i);
-      if (i%40) queue.push(i-1);
-      if (i%40<39) queue.push(i+1);
-      queue.push(i-40,i+40);
-    }
-    if (region.size>=18) for (const i of region) bg.add(i);
-  }
-  const sorted = values.filter(v=>v!=null).sort((a,b)=>a-b);
-  const at = q => sorted[Math.floor((sorted.length-1)*q)];
-  const low = at(.06), high = at(.96);
-  return values.map((v,i)=>v==null || bg.has(i) ? -1 :
-    Math.max(0,Math.min(6,Math.round(6*(v-low)/(high-low || 1)))));
-}
-
-export function portrait(pixels,p) {
-  const diagonals = Array(79).fill('');
-  pixels.forEach((tone,i)=>{
-    const x=i%40, y=Math.floor(i/40);
-    // The light theme counts from paper to ink. Dark counts from shadow to highlight.
-    const index = p.light ? 6-tone : tone;
-    diagonals[x+y] += square(42+x*8.5,41+y*8.5,7.5,tone<0?p.cells[0]:p.portrait[index],1.5);
-  });
-  return diagonals.map((row,i)=>motion(row,i*.015,'rise')).join('');
-}
-
 const sprites = {
-  person:['..333..','.33333.','.33333.','..333..','.......','.33333.','3333333'],
+  branch:['333..333','3.3..3.3','333..333','.3....3.','.3..333.','.3333...','333.....','3.3.....','333.....'],
   stack:['...3...','.33333.','3333333','..333..','33...33','..333..','33...33','..333..'],
   stats:['.....33','.....33','..33.33','..33.33','3.33.33','3.33.33','3.33.33'],
   grid:['33.33.33','33.33.33','........','33.33.33','33.33.33','........','33.33.33','33.33.33'],
