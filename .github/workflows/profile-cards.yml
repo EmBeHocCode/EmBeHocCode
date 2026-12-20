@@ -24,6 +24,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 8
       - uses: actions/setup-node@v5
         with:
           node-version: 24
@@ -44,5 +46,18 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore: refresh profile cards"
-          git pull --rebase origin "$GITHUB_REF_NAME"
-          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          # A separate summary-card workflow also writes to this branch.
+          # Replay our generated files on its latest commit without force-pushing.
+          for attempt in 1 2 3; do
+            git fetch --no-tags origin "refs/heads/$GITHUB_REF_NAME"
+            if ! git diff --quiet "$GITHUB_SHA" FETCH_HEAD -- profile ':!profile/cards' package.json package-lock.json .github/workflows/profile-cards.yml; then
+              echo "Profile source changed during rendering. Let the newer run publish."
+              exit 0
+            fi
+            git rebase FETCH_HEAD
+            if git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"; then
+              exit 0
+            fi
+            sleep "$((attempt * 2))"
+          done
+          exit 1
