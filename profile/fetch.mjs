@@ -1,0 +1,116 @@
+import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
+
+const page = 'pageInfo { hasNextPage endCursor }';
+const languageFields = `edges { size node { name } } ${page}`;
+const profileQuery = `
+  query Profile($login: String!, $after: String, $first: Boolean!) {
+    user(login: $login) {
+      followers @include(if: $first) { totalCount }
+      contributionsCollection @include(if: $first) {
+        totalCommitContributions
+        totalPullRequestContributions
+        totalIssueContributions
+        contributionCalendar {
+          weeks { contributionDays { date contributionCount contributionLevel } }
+        }
+      }
+      repositories(first: 50, after: $after, privacy: PUBLIC, ownerAffiliations: [OWNER]) {
+        ${page}
+        nodes {
+          id
+          stargazerCount
+          languages(first: 100) { ${languageFields} }
+        }
+      }
+    }
+  }`;
+const languageQuery = `
+  query MoreLanguages($id: ID!, $after: String!) {
+    node(id: $id) {
+      ... on Repository { languages(first: 100, after: $after) { ${languageFields} } }
+    }
+  }`;
+const levels = ['NONE', 'FIRST_QUARTILE', 'SECOND_QUARTILE', 'THIRD_QUARTILE', 'FOURTH_QUARTILE'];
+
+function nextCursor({ hasNextPage, endCursor }) {
+  if (hasNextPage && !endCursor) throw new Error('GitHub omitted a pagination cursor.');
+  return hasNextPage ? endCursor : null;
+}
+
+export async function fetchProfile(username, token, request = fetch) {
+  async function graphql(query, variables) {
+    const response = await request('https://api.github.com/graphql', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query, variables }),
+      signal: AbortSignal.timeout(30000),
+    });
+    if (!response.ok) throw new Error(`GitHub GraphQL returned HTTP ${response.status}.`);
+    const { data, errors } = await response.json();
+    if (errors?.length) throw new Error(errors.map(error => error.message).join('\n'));
+    return data;
+  }
+
+  const languages = new Map();
+  let stars = 0, repos = 0, after = null, activity, followers;
+  do {
+    const { user } = await graphql(profileQuery, { login: username, after, first: !after });
+    if (!user) throw new Error(`GitHub user ${username} was not found.`);
+    if (!after) {
+      activity = user.contributionsCollection;
+      followers = user.followers.totalCount;
+    }
+    for (const repo of user.repositories.nodes) {
+      stars += repo.stargazerCount;
+      repos++;
+      let connection = repo.languages;
+      while (true) {
+        for (const { node, size } of connection.edges) {
+          languages.set(node.name, (languages.get(node.name) ?? 0) + size);
+        }
+        const cursor = nextCursor(connection.pageInfo);
+        if (!cursor) break;
+        const { node } = await graphql(languageQuery, { id: repo.id, after: cursor });
+        connection = node.languages;
+      }
+    }
+    after = nextCursor(user.repositories.pageInfo);
+  } while (after);
+
+  const days = activity.contributionCalendar.weeks.flatMap(week =>
+    week.contributionDays.map(({ date, contributionCount, contributionLevel }) => {
+      const level = levels.indexOf(contributionLevel);
+      if (level < 0) throw new Error(`Unexpected contribution level ${contributionLevel}.`);
+      return { date, count: contributionCount, level };
+    })
+  );
+  return {
+    username,
+    commits: activity.totalCommitContributions,
+    prs: activity.totalPullRequestContributions,
+    issues: activity.totalIssueContributions,
+    stars, repos, followers,
+    languages: Object.fromEntries(languages),
+    days,
+  };
+}
+
+async function main() {
+  const token = process.env.GITHUB_TOKEN?.trim();
+  if (!token) {
+    console.log('No GITHUB_TOKEN. Skipping fetch. Render will use cached data or labeled samples.');
+    return;
+  }
+  const { username } = JSON.parse(await readFile(new URL('./config.json', import.meta.url), 'utf8'));
+  const data = await fetchProfile(username, token);
+  const directory = new URL('./data/', import.meta.url);
+  await mkdir(directory, { recursive: true });
+  // Keep the previous snapshot intact if a request or write fails.
+  const temp = new URL(`github-${process.pid}.tmp`, directory);
+  await writeFile(temp, JSON.stringify(data, null, 2) + '\n');
+  await rename(temp, new URL('github.json', directory));
+  console.log(`Fetched ${data.days.length} calendar days and ${data.repos} public repos for @${username}.`);
+}
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) await main();

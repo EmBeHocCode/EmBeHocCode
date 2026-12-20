@@ -1,0 +1,57 @@
+{
+  "username": "EmBeHocCode",
+  "name": "Meow",
+  "role": "E-commerce student building AI-powered web apps",
+  "location": "Ho Chi Minh City, Vietnam",
+  "photo": {
+    "path": "assets/avatar/grill-avt.png",
+    "crop": { "left": 222, "top": 72, "size": 350 }
+  },
+  "about": [
+    { "message": "Build my GitHub profile with SVG cards", "date": "Now" },
+    { "message": "Learn React and TypeScript by building apps", "date": "Ongoing" },
+    { "message": "Ship a bilingual English study app", "date": "Dec 5, 2026" },
+    { "message": "Join GitHub as EmBeHocCode", "date": "Dec 27, 2025" }
+  ],
+  "stack": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Bun", "Node.js", "Python", "PHP"],
+  "projects": [
+    {
+      "name": "english-practice",
+      "url": "https://github.com/EmBeHocCode/english-practice",
+      "description": "Practice English and review lessons in English and Vietnamese.",
+      "language": "TypeScript",
+      "tags": ["React", "Supabase"],
+      "icon": "book"
+    },
+    {
+      "name": "Meow-Astral-Core",
+      "url": "https://github.com/EmBeHocCode/Meow-Astral-Core",
+      "description": "A glowing star spins inside a fractured sphere in this 3D scene.",
+      "language": "TypeScript",
+      "tags": ["Three.js", "WebGL"],
+      "icon": "star"
+    },
+    {
+      "name": "ZenoxDigital",
+      "url": "https://github.com/EmBeHocCode/ZenoxDigital",
+      "description": "Shop for cloud services with a built-in wallet and AI support.",
+      "language": "PHP",
+      "tags": ["MVC", "MySQL", "AI"],
+      "icon": "cloud"
+    },
+    {
+      "name": "MonaIdleQuest",
+      "url": "https://github.com/EmBeHocCode/MonaIdleQuest",
+      "description": "Fight through a pixel world with combo attacks and a boss battle.",
+      "language": "Python",
+      "tags": ["Pygame", "Pixel art"],
+      "icon": "game"
+    }
+  ],
+  "links": [
+    { "name": "Facebook", "url": "https://www.facebook.com/zmeow0505/" },
+    { "name": "GitHub", "url": "https://github.com/EmBeHocCode" },
+    { "name": "TikTok", "url": "https://www.tiktok.com/embidev" },
+    { "name": "Email", "url": "mailto:hung.d23c01a0287@ktkt.edu.vn" }
+  ]
+}

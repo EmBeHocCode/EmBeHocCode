@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="100" viewBox="0 0 300 100" role="img" style="--phase:2.4s;--red:#E1141A;--accent:#9A0B10;--shine:#F7C6BF">
+<title>TikTok</title>
+<style>@font-face{font-family:'JetBrains Mono';font-weight:600;src:url(data:font/woff2;base64,d09GMgABAAAAAAMcAA8AAAAABpgAAALDAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbHhwoBmA/U1RBVDYATBEICoIkgXoLEAABNgIkAxwEIAWEXgcgG1kFERWcD8m+SOANqX/0DCxYxeLUKHapsAgY2on/mOPhebnezn2DQFQLz4/RgVVK7G7RhSgXpTj97x+wd3HOgzKVA5afOrMuDSgrHUr4OwBGTtWe6wV84kUsFVuqvkdN6VK7jc4DGsHXgYz26R0a0DKxEdXc1dB81IiSPMQlyWtZUaA8IIScEHIIZdVXXwwfOX660rJQBCBqqaUEvq26Hm/fqCLsqNk0O8XkSIVKMe4GsVDXGEyiDIAAgLFD8a3pNmX+7RWurLVvLG58fUtqmT7QWE4IpSVUF2gu7Vq1entgzfYl66OSkGSEFJVBgIQMqssIVJfVG2WVliTTrbHOpiK6V3xQvGS58wIgDi5SCZQCFZHHOCxCeW9gb/kQkihdtkLViuXL5cpGBWWz5aJcpqmpnGHjcqncrHKz55SdWdaSwps3EXvevi1X8vo1u1+9mlny0nkvyhaesft8XeEpS98sbvLE7sc/g+bPBpi49rv77TW1Hz9ca9oHc2J+yYd9d0s/qH/g6Pfzfxi0Kz1iebdei2eFoSVk3UaslhlyWgLQz+PdL/Uq9L7Yvdvt3oVed7Tb1+Js4ybnWrQ416TxWamlDPLyVTSGiaQOmcoCqWf2/z8sqtT/t9KZzA/4+OLmZSl+ePbzX/00TbNni/ISCL4qkgiIqg8RYlgqzTbXyJ0FnQhOe9dYfBYo5ZTSHskLAJCRUE5BRmTL4HHU7kzo6CcmqegTkzHQ9c4sZnLq2s/ktTebrqinprmgvJoEVkLLHquyshxTocXdVuOmpG9e5oW2Va17NQlDRWXZaxWosglA5uF5ddhxPZO47NQROvDvvC1n0LAXl6qEDiVBEsdh9NLdLL0J3ubLTYPlkYI8P2qcQ/+XGkQoibKGHgPAm7n3/xcJFacaTY0uQCpk6WrkJfydIQGFNnwwaKhBYI+jsCJPBgIAAA==) format('woff2')}
+text{font:600 1em 'JetBrains Mono',monospace;font-variant-ligatures:none}
+@media (prefers-reduced-motion:no-preference){
+ .pop,.flip,.drop,.draw,.light,.rise,.spark{transform-box:fill-box;transform-origin:center;animation:pop 12s ease-out calc(var(--d,0s) - var(--phase)) infinite both}
+ .flip{animation-name:flip}.drop{animation-name:drop}.rise{animation-name:rise}
+ .draw{animation-name:draw;transform-origin:top}.light{animation-name:light}.spark{animation-name:spark}
+}
+@keyframes pop{0%,84%,100%{opacity:0;transform:scale(.12)}1.5%{opacity:1;transform:scale(1.08)}2.6%,81%{opacity:1;transform:scale(1)}}
+@keyframes rise{0%,84%,100%{opacity:0;transform:translateY(7px)}3%,81%{opacity:1;transform:none}}
+@keyframes flip{0%,84%,100%{opacity:0;transform:perspective(450px) rotateY(-89deg)}4%,81%{opacity:1;transform:none}}
+@keyframes drop{0%,84%,100%{opacity:0;transform:translateY(-24px)}1.8%,81%{opacity:1;transform:none}}
+@keyframes draw{0%,84%,100%{transform:scaleY(0)}4%,81%{transform:scaleY(1)}}
+@keyframes light{0%,84%,100%{opacity:0;transform:scale(.4)}2%,81%{opacity:1;transform:none}2%,9%,16%,81%{fill:var(--red)}12%{fill:var(--shine)}}
+@keyframes spark{0%,84%,100%{opacity:0}2%,81%{opacity:1}0%,6%{fill:var(--shine)}10%,81%{fill:var(--accent)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="1" y="1" width="298" height="98" rx="22" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="2"/>
+<g class="flip" style="--d:0.080s"><g transform="translate(73.4 31) scale(1.5833333333333333)"><path fill="#9A0B10" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></g></g><g class="rise" style="--d:0.210s"><text x="129.4" y="60" text-anchor="start" fill="#1E0B0C" style="font-size:27px">TikTok</text></g>
+</svg>
