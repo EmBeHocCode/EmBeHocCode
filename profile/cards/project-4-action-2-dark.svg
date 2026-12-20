@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="315" height="91" viewBox="0 0 315 91" role="img" style="--phase:2.4s;--red:#EA346A;--accent:#FF82A8;--shine:#FFD4E4">
+<title>Mona Idle Quest — Playable build soon (unavailable)</title>
+<style>@font-face{font-family:'JetBrains Mono';font-weight:600;src:url(data:font/woff2;base64,d09GMgABAAAAAAVIAA8AAAAACiQAAATvAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGiIbHhwoBmA/U1RBVDYAfBEICohAhnELIgABNgIkA0AEIAWEXgcgGyoIUZRQTjDZVwc2GMMerRDPIlWMlcWoSONui3Y032WoZc13EjE09DdDGn6Kh+/3Y537viAqSSJJNKkkMoRE6ISqjUjaqHHjzkavm8QaMv912p+UydRIG6KYglEBjjb9EdaYroAThOBtD8ftaXVbhOGtYgsiTcKD+1Wcqrhf6ttHG9/C8D4jNm3yvwygYvOn32/W/xCr0FQaR4gkWiY9RD1Jcpl7Ci6h7PqOPg1pcXW3EJstsjsCteh3JVALSDIhCYVSqFQnBKr1yoOsTHs/iJXDMxCoNk6IVfPRlMN9DpAAkECejs08UaQLnwKs3R4ntLEAJKoY8uHe1QbAW4OW1MNTAOXJYmIQcvstTBpPHzEoSgiVElohGMU63xkfgrOH25AGsbWl0TgBSOasg6pc5Y8m0imgXZIIpUHdCDTIxsnLb8lHGRlH4RzfxfMPnHLSMUcdcdABewuGVIhnGpAafX4Q0ALEPhD3qL0WrUx9JqzJryVeNA1XZc64Joec5bxPULCPF6dGJRiEBwKkVSphJEIcPpkQEmFUKT5xtg9ZDIcB9cCYmD0wyNQlbg+Af8TFq+4EnEboR8VBTKhFvjviG+/4AljUV0sqL3iggwha9zGMqFkVmwwCcdkOtLzPVSDwp44htBtSZScT4oGq+JbaH6IC2ghjR4wVdCbrb7XVgfFYNx16i+Y9RuJR+aAMgQDNDXAO3+NsLny3bOBgTJwVQNlkCzJ/D/6vwMDQJDpy6FT2kTO5Y+iMlXmExGO0PAT+oHvudzMsryINuioKljevyN+4oryhvgxrqCtfAX6xB4jhjm7L0NQujXRKLVvf5YltWzwyTnnJwYUeIhWrHTMJhjBThdy0Q/x/XLISDLINXW06Jht65/xHWZ7D6Lrb9H2ka/rgNOlaRpUw5dvLmRL1bNn2slkAdqm5r4NkDmv1Uf+cF2bDZDKH0iwDeJZp4OeBzDbQpdh0w/YGBwYhg5FKvGSyX1Z9rULhtHnjjEv6sg2F1dsrsRtVmfMAnZanfRdh1oPrFrCyrFMq6yh9cRuKFIX8gksQdAu9sGBO39lq6MXhmNU/VWpWa5aWjwJZrJEqwaZ1jI5AEjSaSEJsnEXIn5ouPYQxFQdLSy5WMNglcImt/QlLDUq/NFGU1f8GC06fM7JH4/ubWzqoPlI4Arui9H7hA4FQsZqbX0M3sSfjR9pbu2eGIJCyFyz0UsP+Icyq0S7DhvzD1GIvuHin49uH1q0i37y+ZJ5aIFrG/gHyOsFebtE+gWBfEXevEtK4GJQamrBgE0iTWSMEaTp/dSl9N9Uw878yy77Dpw93h/3mj+//rH4utuMydikRCX4fiGEN4al1Bwgj05jHRomx27ZW+dZWjO2cmkexzUD6lQC+CDTapdIL5dAPyyTUuJCJvAovIyvmhyk/+Um9z/zMnONT83p+odt6fmnCMK/etOKyoFY7Bg3Y6lE14mCXkx3OoYUPzgYiDaFBZjN8NuTEXbyqqN6zF8kDcvHxUvKCbJScPMxUupi0a0Xz0fHAQQ5eHZwcnBT60OwgHScbyiCahxeszXBpKclWDU24+6q10qkeEvQezczPBufpZOfysrndek4uS3iOQLUks9oOcvXnEHo8wwW7efycBY3sGm7kP0rVIalAM4uPNWwGa4N+hGImr2U21QRzVR1BWiKCodjztIAAAAA=) format('woff2')}
+text{font:600 1em 'JetBrains Mono',monospace;font-variant-ligatures:none}
+@media (prefers-reduced-motion:no-preference){
+ .pop,.flip,.drop,.draw,.light,.rise,.spark{transform-box:fill-box;transform-origin:center;animation:pop 12s ease-out calc(var(--d,0s) - var(--phase)) infinite both}
+ .flip{animation-name:flip}.drop{animation-name:drop}.rise{animation-name:rise}
+ .draw{animation-name:draw;transform-origin:top}.light{animation-name:light}.spark{animation-name:spark}
+}
+@keyframes pop{0%,84%,100%{opacity:0;transform:scale(.12)}1.5%{opacity:1;transform:scale(1.08)}2.6%,81%{opacity:1;transform:scale(1)}}
+@keyframes rise{0%,84%,100%{opacity:0;transform:translateY(7px)}3%,81%{opacity:1;transform:none}}
+@keyframes flip{0%,84%,100%{opacity:0;transform:perspective(450px) rotateY(-89deg)}4%,81%{opacity:1;transform:none}}
+@keyframes drop{0%,84%,100%{opacity:0;transform:translateY(-24px)}1.8%,81%{opacity:1;transform:none}}
+@keyframes draw{0%,84%,100%{transform:scaleY(0)}4%,81%{transform:scaleY(1)}}
+@keyframes light{0%,84%,100%{opacity:0;transform:scale(.4)}2%,81%{opacity:1;transform:none}2%,9%,16%,81%{fill:var(--red)}12%{fill:var(--shine)}}
+@keyframes spark{0%,84%,100%{opacity:0}2%,81%{opacity:1}0%,6%{fill:var(--shine)}10%,81%{fill:var(--accent)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="-314" y="-32" width="628" height="122" rx="22" fill="#17131B" stroke="#3F2636" stroke-width="2"/>
+<g class="rise" style="--d:0.930s"><rect x="9" y="2" width="272" height="54" rx="11" fill="#17131B" stroke="#3F2636" stroke-width="1.5"/><path transform="translate(25.900000000000006 16)" d="M5 5h14l4 12-3 3-5-5H9l-5 5-3-3z M5 10h6 M8 7v6 M16 9h1 M18 12h1" stroke="#C2A7B5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="58.900000000000006" y="36" text-anchor="start" fill="#C2A7B5" style="font-size:18px">Playable build soon</text></g>
+</svg>

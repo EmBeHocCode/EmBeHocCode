@@ -65,7 +65,7 @@ export function canvas(theme) {
     for (const ch of String(value)) chars.add(ch);
     return `<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${fill}" style="font-size:${size}px">${xml(value)}</text>`;
   };
-  async function svg({w,h,alt,body}) {
+  async function svg({w,h,alt,body,frame}) {
     const used = [...chars].sort();
     let face = await fontFace(used.filter(ch=>ch.codePointAt(0)<=255 || /[\u2000-\u206f\u2190-\u2193]/u.test(ch)).join(''),'latin');
     const extra = used.filter(ch=>ch.codePointAt(0)>255 && !/[\u2000-\u206f\u2190-\u2193]/u.test(ch)).join('');
@@ -75,7 +75,7 @@ export function canvas(theme) {
         if (subset) face += await fontFace(subset,range);
       }
     }
-    const frame = rect(1,1,w-2,h-2,p.bg,22,` stroke="${p.border}" stroke-width="2"`);
+    frame ??= rect(1,1,w-2,h-2,p.bg,22,` stroke="${p.border}" stroke-width="2"`);
     // Offscreen images may be frozen at frame zero. Start lower cards on the hold.
     const phase = w===1280 && h===420 ? '0s' : '2.4s';
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" style="--phase:${phase};--red:${p.cells[3]};--accent:${p.cells[4]};--shine:${p.shine}">

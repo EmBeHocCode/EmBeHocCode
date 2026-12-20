@@ -142,35 +142,6 @@ export function streak(c,data,sample) {
   return card(1280,387,details.map(([label,v,dates])=>label+' '+v+' ('+dates+')').join('. '),body);
 }
 
-export function projectHeading(c) {
-  return card(1280,98,'Selected projects',title(c,'folder','Selected projects')+trail(1063,40,c.p));
-}
-
-export function project(c,item) {
-  const {p,text} = c;
-  const {name,description,language,tags,icon} = item;
-  const lines=[''];
-  for (const word of description.split(' ')) {
-    const next=(lines.at(-1)+' '+word).trim();
-    if (next.length>39 && lines.at(-1)) lines.push(word);
-    else lines[lines.length-1]=next;
-  }
-  const size = Math.min(23,...lines.map(line=>fit(line,550,23)),Math.floor(86/lines.length));
-  let body = motion(sprite(icon,36,29,5,p),.1,'pop')+
-    motion(text(124,67,name,fit(name,405,30)),.16,'rise')+
-    motion(`<path d="M561 64l26-26m-22 0h22v22" stroke="${p.cells[3]}" stroke-width="5" fill="none"/>`,.45,'rise');
-  lines.forEach((line,i)=>{body+=motion(text(36,128+i*(size+8),line,size,p.muted),.26+i*.14,'rise')});
-  body+=motion(square(37,214,17,p.cells[3],4)+text(65,230,language,21),.53,'rise');
-  let x=594;
-  tags.toReversed().forEach((tag,i)=>{
-    const width = Math.ceil(tag.length*11.4)+26;
-    x-=width;
-    body+=motion(rect(x,202,width,39,p.cells[0],8)+text(x+width/2,228,tag,19,p.muted,'middle'),.82-i*.09);
-    x-=10;
-  });
-  return card(630,270,`${name} — ${description} ${language} · ${tags.join(' · ')}`,body);
-}
-
 export function link(c,{name}) {
   const {p,text} = c;
   const size = fit(name,196,27), x=(300-name.length*size*.6-56)/2;

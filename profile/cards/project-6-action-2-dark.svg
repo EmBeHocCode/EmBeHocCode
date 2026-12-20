@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="315" height="91" viewBox="0 0 315 91" role="img" style="--phase:2.4s;--red:#EA346A;--accent:#FF82A8;--shine:#FFD4E4">
+<title>Meow Astral Core — Preview</title>
+<style>@font-face{font-family:'JetBrains Mono';font-weight:600;src:url(data:font/woff2;base64,d09GMgABAAAAAAPgAA8AAAAAB5wAAAOJAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGiAbHhwoBmA/U1RBVDYAVBEICoQQgykLFAABNgIkAyQEIAWEXgcgGxwGyJ6B43a0QLQIs6ibmboMSl8dJR7gx5Hv/4PRLknYEtTFdnFiyOssAS5x7eB/jmXvpwCImW26kC0BHMpzgI6FQ3bkOv6u/wH8Y+vkXA+EF/maJ62tjgn3P5fT+43FPb9R3jvAKOPorBftiWvQpLGAItg6Nx41fWsvsIwanDf5kJJCPg0BZAIIiAFCCAA9AulcuaKxidJaGNIFTv4HJgh//tin1pe7hjUwB5aYE2NjEEUP4kEmhNnB4ZToMAQR0viywciZEcAXLBlLOPz3BnNwCq0FvbsfEJvjb1BLDyGGGChEoBG7cq5vmMDfFxLlgDA65GAJCCCiCaBQhxAtXZkgkyFGVyVOGDR2ImjwjH5mrrnsyH7EJwV0IguCNPPzQRp4CPgCMuUgiNiJiK2aZeScnm6fVZOZoWeyNd9w981XY2OmU7kdFpahXQffv5POP0bUMqXky4ytrDD5+qZl407fLDYzgomOMZkxE5gkmcBk7d5MB+l6Ssxoz9h+8d7p1X2XXZO9GvIN3ivy6+6l77z8Xn7+prRRufmJFsJkS5h/VPnpAiI+uSc3O7lXxBfOuK3OxGdmxCVkpsfPICRt7ExsQmfm7lBMQWtuXi9+i57akJSbiS1SNWQ6fq3GKdcjZTep83ZyyV8WLj6v4QXHR7f60d0shZt3ZlN5c1kTV3X5T7gnbkW3Tic04+dDvyuq+uvZUcPmty/Wjz5oolr1645oS9YfLrQ1Gu6Ja2uPAxQ0F9kZQiQqot5vMro1RfIKfG6kN64VIQ/8HnvWnfg1nXjVHoM10wXJDPNYAgsQWxJyEYgdiQMvW2+dtuj7b6ij8wv48+rG5Sz104uLT+HNtoZ6JWOAAJ+RgtQE77Z1EF+Z1lU2R1AJxexy6IaQX3IE/xBAmgMYegD97fslYCDDJnRQohHgAzlWYhLuj5gx90WsI931Ut1psR5ny2J9oRpF5uJ5JxGQyR6CBdv4UJaMwQpJrYtGkWFdVIQeDThBoc9w9K+HaQ1JFiHCkB6DBK1hQ8INEVTCSYMUIlTIV6oYNyzboC6CxpAykoYUpganJmSTVHrV4wYNESQNT9HCRYsSZRovRbFsKUdCdXcKI1S6DG5SeXLpnrk5JK0Jg3fg9xQtMrJ4qu0Az+M4S6XBzN+P69lqyzJyl1ZpcFFdge7VpiAmvzeiW7geklrEBbVG3IEviA5fvhMuGgQ=) format('woff2')}
+text{font:600 1em 'JetBrains Mono',monospace;font-variant-ligatures:none}
+@media (prefers-reduced-motion:no-preference){
+ .pop,.flip,.drop,.draw,.light,.rise,.spark{transform-box:fill-box;transform-origin:center;animation:pop 12s ease-out calc(var(--d,0s) - var(--phase)) infinite both}
+ .flip{animation-name:flip}.drop{animation-name:drop}.rise{animation-name:rise}
+ .draw{animation-name:draw;transform-origin:top}.light{animation-name:light}.spark{animation-name:spark}
+}
+@keyframes pop{0%,84%,100%{opacity:0;transform:scale(.12)}1.5%{opacity:1;transform:scale(1.08)}2.6%,81%{opacity:1;transform:scale(1)}}
+@keyframes rise{0%,84%,100%{opacity:0;transform:translateY(7px)}3%,81%{opacity:1;transform:none}}
+@keyframes flip{0%,84%,100%{opacity:0;transform:perspective(450px) rotateY(-89deg)}4%,81%{opacity:1;transform:none}}
+@keyframes drop{0%,84%,100%{opacity:0;transform:translateY(-24px)}1.8%,81%{opacity:1;transform:none}}
+@keyframes draw{0%,84%,100%{transform:scaleY(0)}4%,81%{transform:scaleY(1)}}
+@keyframes light{0%,84%,100%{opacity:0;transform:scale(.4)}2%,81%{opacity:1;transform:none}2%,9%,16%,81%{fill:var(--red)}12%{fill:var(--shine)}}
+@keyframes spark{0%,84%,100%{opacity:0}2%,81%{opacity:1}0%,6%{fill:var(--shine)}10%,81%{fill:var(--accent)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="-314" y="-32" width="628" height="122" rx="22" fill="#17131B" stroke="#3F2636" stroke-width="2"/>
+<g class="rise" style="--d:0.930s"><rect x="9" y="2" width="168" height="54" rx="11" fill="#2A1C28" stroke="#A62550" stroke-width="1.5"/><path transform="translate(36.6 16)" d="M12 4H3v17h17v-9 M13 2h9v9 M22 2 10 14" stroke="#FAFAFA" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="69.6" y="36" text-anchor="start" fill="#FAFAFA" style="font-size:19px">Preview</text></g>
+</svg>

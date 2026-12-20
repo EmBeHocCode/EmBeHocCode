@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="315" height="91" viewBox="0 0 315 91" role="img" style="--phase:2.4s;--red:#EA346A;--accent:#FF82A8;--shine:#FFD4E4">
+<title>Meow Tu Tiên — Play now</title>
+<style>@font-face{font-family:'JetBrains Mono';font-weight:600;src:url(data:font/woff2;base64,d09GMgABAAAAAAQIAA8AAAAAB8AAAAOwAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbHhwoBmA/U1RBVDYAZBEICoQ8g1wLFAABNgIkAxQEIAWEXgcgG0UGURSRIPuZYKqMzggfcTPdckU6xOu1SbzjEepY6/gf8WvEf4y1ff8EUUkMkch00USolHaZRmoatXSYTgknP59nvbROSg/JaDq/ylQr64br7g3SVSeJh3fX+xVxBK0lmCZh24GfyAHJbfU/AHrZ+e6nLtIHth3JaMajaIq8v0jspCigEWRypA/35tNowBFNHKegXutBynjxKIJxQIkYEsGodTZYH629INGEgTBDPRSPd65mkyEfKACBzXQfehFSb04B59MzZUclKEZYjPFnnjUAP7bNzd3+Exp/Urdh3/vnVK1X2CYUMawwD8M+3rOmQxgeDunBpkRpiIppgIBCA/P4gnkCN8A0FT62dSJ5cGabe/Vwvs+6847abZfNNhX0OJGrKTACZoFRPOMf0ASUEklnN56Q2gmlQaOIUBBCYv3Tp9B58gTHefza/Bxb+kzBvnXPFHxOEEbUPXzdHRP+/DngAYVjeAok7rciMHzdJVhyV26ypCcfx+SCJZdBBAhhrEpcakH+0keA9QEUKRTY0u3wKTDYEvWYN/OCzkNinBja+9S8/7l1pBg6ig/ve2bZ88Q02DcwhzqKPt5/uvPV10aUX0zXVhcz1ok2LrSvWphfWZFXUFmevxC+jPRRg22droGJrVnJE5kpKzoCkpY5Q6NMkO6fFaC0BWUj9XEDBfWFqfWbE//HJy2CRXntySltuVcuoIS0iFjHWQSd8UHkeFXT3lzbTaIRd3gi15mZNS9/GFIkdUxOwWT1umqDxZG6erpBrlqPondnc/cWrCvck5tzpnBdwVnw9MRRGWPFoiqdTlpVnDc2nkdYFOr1EorK8uiPm5c9WmKStDGHK8kbhTMX2x7dES1xJ4Q+1+R8ZqYS5ktfAgiAyhfcPCdaNaEs/SHh8z8Afh+d2pfHv3rw9U+JdxBdg2Pj2gqE/8yirBlSf74CTCBO/9uGdSpm06mZSTIQjHgy7F0bX6+hMOZRQ8oIPsJUgzj2CZRJf6Dh1KH85jxoWbUCtB0ZpE06ER0Uxi1S9BR+dF/TcNzheJF8moSQPBDaABbiNC0U/+qQGUHFMmQIogUgM0KC0gUhHuk4AU4ZOtRr1YwVUi2AhPgEteH4cNL0YHkh1TgejH6sgCCE4xMpW7psWbKc6ivRrFrJkeju1pzCPEiBTZJITT8yvQZnxlyBO7BHypYZI5F6eyg2k+OQToHc7sKit+qqhO9SxwlAxRPvVeeEZq8XRklH43hlXFBuxh3YkvAFzA0mGwgA) format('woff2')}
+text{font:600 1em 'JetBrains Mono',monospace;font-variant-ligatures:none}
+@media (prefers-reduced-motion:no-preference){
+ .pop,.flip,.drop,.draw,.light,.rise,.spark{transform-box:fill-box;transform-origin:center;animation:pop 12s ease-out calc(var(--d,0s) - var(--phase)) infinite both}
+ .flip{animation-name:flip}.drop{animation-name:drop}.rise{animation-name:rise}
+ .draw{animation-name:draw;transform-origin:top}.light{animation-name:light}.spark{animation-name:spark}
+}
+@keyframes pop{0%,84%,100%{opacity:0;transform:scale(.12)}1.5%{opacity:1;transform:scale(1.08)}2.6%,81%{opacity:1;transform:scale(1)}}
+@keyframes rise{0%,84%,100%{opacity:0;transform:translateY(7px)}3%,81%{opacity:1;transform:none}}
+@keyframes flip{0%,84%,100%{opacity:0;transform:perspective(450px) rotateY(-89deg)}4%,81%{opacity:1;transform:none}}
+@keyframes drop{0%,84%,100%{opacity:0;transform:translateY(-24px)}1.8%,81%{opacity:1;transform:none}}
+@keyframes draw{0%,84%,100%{transform:scaleY(0)}4%,81%{transform:scaleY(1)}}
+@keyframes light{0%,84%,100%{opacity:0;transform:scale(.4)}2%,81%{opacity:1;transform:none}2%,9%,16%,81%{fill:var(--red)}12%{fill:var(--shine)}}
+@keyframes spark{0%,84%,100%{opacity:0}2%,81%{opacity:1}0%,6%{fill:var(--shine)}10%,81%{fill:var(--accent)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="-314" y="-32" width="628" height="122" rx="22" fill="#17131B" stroke="#3F2636" stroke-width="2"/>
+<g class="rise" style="--d:0.930s"><rect x="9" y="2" width="168" height="54" rx="11" fill="#2A1C28" stroke="#A62550" stroke-width="1.5"/><path transform="translate(30.9 16)" d="M5 5h14l4 12-3 3-5-5H9l-5 5-3-3z M5 10h6 M8 7v6 M16 9h1 M18 12h1" stroke="#FAFAFA" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="63.9" y="36" text-anchor="start" fill="#FAFAFA" style="font-size:19px">Play now</text></g>
+</svg>

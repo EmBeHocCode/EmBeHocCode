@@ -8,36 +8,118 @@
   "stack": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Bun", "Node.js", "Python", "PHP"],
   "projects": [
     {
-      "name": "english-practice",
-      "url": "https://github.com/EmBeHocCode/english-practice",
-      "description": "Practice English and review lessons in English and Vietnamese.",
-      "language": "TypeScript",
-      "tags": ["React", "Supabase"],
-      "icon": "book"
+      "name": "mieow-bio",
+      "badge": "PORTFOLIO",
+      "logo": "mieow-bio.png",
+      "description": "My portfolio brings together my E-Commerce projects, web apps and experiments with AI.",
+      "role": "Frontend / Content",
+      "stack": "React, Vite, TypeScript",
+      "status": "Deployed, improving UX",
+      "actions": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/EmBeHocCode/bio.mieowparadise"
+        },
+        {
+          "label": "Demo",
+          "url": "https://bio.mieowparadise.io.vn/"
+        }
+      ]
     },
     {
-      "name": "Meow-Astral-Core",
-      "url": "https://github.com/EmBeHocCode/Meow-Astral-Core",
-      "description": "A glowing star spins inside a fractured sphere in this 3D scene.",
-      "language": "TypeScript",
-      "tags": ["Three.js", "WebGL"],
-      "icon": "star"
+      "name": "Meow Tu Tiên",
+      "badge": "ONLINE GAME",
+      "logo": "meow-tu-tien.png",
+      "description": "Train, fight bosses and raise spirit beasts in a 2D pixel game for desktop and mobile browsers.",
+      "role": "Game Builder",
+      "stack": "JavaScript, HTML5 Canvas, CSS",
+      "status": "Live · Private repo",
+      "actions": [
+        {
+          "label": "GitHub (Private)",
+          "url": null
+        },
+        {
+          "label": "Play now",
+          "url": "https://embehoccode.github.io/Meow-Tutien/"
+        }
+      ]
     },
     {
-      "name": "ZenoxDigital",
-      "url": "https://github.com/EmBeHocCode/ZenoxDigital",
-      "description": "Shop for cloud services with a built-in wallet and AI support.",
-      "language": "PHP",
-      "tags": ["MVC", "MySQL", "AI"],
-      "icon": "cloud"
+      "name": "ZenoDigital",
+      "badge": "PHP MVC",
+      "logo": "zenodigital.png",
+      "description": "A digital storefront with an admin dashboard for products, orders and AI support.",
+      "role": "Full-stack learner",
+      "stack": "PHP MVC, MySQL, JS",
+      "status": "Building core flows",
+      "actions": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/EmBeHocCode/ZenoxDigital"
+        },
+        {
+          "label": "Demo soon",
+          "url": null
+        }
+      ]
     },
     {
-      "name": "MonaIdleQuest",
-      "url": "https://github.com/EmBeHocCode/MonaIdleQuest",
-      "description": "Fight through a pixel world with combo attacks and a boss battle.",
-      "language": "Python",
-      "tags": ["Pygame", "Pixel art"],
-      "icon": "game"
+      "name": "Mona Idle Quest",
+      "badge": "PYGAME RPG",
+      "logo": "mona-idle-quest.png",
+      "description": "A Windows pixel RPG prototype with frame-by-frame animation, combo attacks and a boss fight.",
+      "role": "Solo developer / gameplay tuning",
+      "stack": "Python, Pygame, Tiled JSON",
+      "status": "Active prototype, preparing Windows build",
+      "actions": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/EmBeHocCode/MonaIdleQuest"
+        },
+        {
+          "label": "Playable build soon",
+          "url": null
+        }
+      ]
+    },
+    {
+      "name": "E-Commerce Workflow Notes",
+      "badge": "RESEARCH",
+      "logo": "workflow-notes.png",
+      "description": "Research notes on how people shop online and what small stores need from their software.",
+      "role": "Product research",
+      "stack": "Docs, flow mapping, AI prompts",
+      "status": "Expanding for capstone",
+      "actions": [
+        {
+          "label": "GitHub hub",
+          "url": "https://github.com/EmBeHocCode"
+        },
+        {
+          "label": "Case study",
+          "url": null
+        }
+      ]
+    },
+    {
+      "name": "Meow Astral Core",
+      "badge": "WEBGL",
+      "logo": "astral-core.png",
+      "description": "A purple energy core surrounded by particles that respond to the movement of your pointer.",
+      "role": "Creative frontend",
+      "stack": "Three.js, WebGL, Vite",
+      "status": "Standalone demo",
+      "actions": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/EmBeHocCode/Meow-Astral-Core"
+        },
+        {
+          "label": "Preview",
+          "url": "https://github.com/EmBeHocCode/Meow-Astral-Core#preview"
+        }
+      ]
     }
   ],
   "links": [

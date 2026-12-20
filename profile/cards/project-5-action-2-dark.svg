@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="315" height="91" viewBox="0 0 315 91" role="img" style="--phase:2.4s;--red:#EA346A;--accent:#FF82A8;--shine:#FFD4E4">
+<title>E-Commerce Workflow Notes — Case study (unavailable)</title>
+<style>@font-face{font-family:'JetBrains Mono';font-weight:600;src:url(data:font/woff2;base64,d09GMgABAAAAAAR8AA8AAAAACGQAAAQkAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbHhwoBmA/U1RBVDYAXBEICoVchGwLFgABNgIkAxYEIAWEXgcgG9UGyK4G7IZ4w2hLhFSRmBqOYddNs68m4NUIkmFrdq8VRSldESSqNFebx2PB4hAKh1DIKuR73ph/Yfh7Xet98ASXrGsQXUQlCbvBsrETXWaowolL0VxRXgV+RWWVdkbMuL9iyyfI8/PGv8tCimJVmsTsZPvtd1zU/wDpZSN//i+nNxbfu+fXAgkwyji6RU1dCz81dW6jrRPXpo9hlvWyAI8oAO+hm5ENM/P4fBKBJiClkEJRVQjUDSiC1po7ByFBEX4FCNRN0YsC3s24m5NWIQVI3MUcteMglnwKObA7P67AHXUASY1iHpbuDMA3jDjaP/+20aAjKwHo5e+RU1GfMCJWCFWJDggTou6DIQkB/16MUCqEVOiNtAlAotDBFy3C+2JsAW1VqWxEgzkM2dEX5Fma+A3HHrrvkvMhlicEMcxUUAcdQAP/QCwDgCIgpErGQ40M4rkpBZgtMyNlTtndjeg13Wts3B31x40pE/Jh4RsH4RHZPlR20ZriOFobmNLyMNRakHWEWSLbwxt7CGFKgkif4wRabsiYawwjPAZEtpQeEfJIFPJqmsJdC3HOeY6wHnP8EH6z4HEZrbF/GC9wKA6GsFsRm+iy4Bva2fEgWLLyUDSGcIRDQz0jBofbogNfvBQJ6uoj0/jYzYf5tx8XTuAhR2LTgoecrQ8EyBl6eVMz7SWnA5L/hs/3wh/wvRTCN31SHSRUvR58TxyaH+3qXRyZuegyzzgt6z1CQseRsUlapIYPCfOZZPVEs26EbC6zNp83/pkynQKo7VPh2RuzVHigsacjoBRERZz8SWTzlUBPRwHtOu475zvu8ij+c34FLLVGxkvO1p2rI2cZb2MTnfkLqEFL5dsyG7csJjUdHchvLK08V06+r8j9Brqr1eN6b6NdNqcaLM7fIyWPnjYljicPtrZ10QOUfoztiW2Q9R90eluEKK5iWhKnk8c623tDIyyEbmiwo/g6e/22dHuX3S0m/ddYMNcWDon0qDxCLrncx8kReZQ+IsIL37X5sRyxBulbg+cbvWA4nngABHIlpuJJATaTWvW7Gh39GX42X28B8PPpz//K/+qMqtPKEgTfSqAFgPnXUeQZi2X1jetUoV27VnbdzECg7hkJ3hDXYb+CRMMTokUxEXinvNQQlnw1pLa/hoJV92qLsKGkz7qhbMGovm2FOg2Bpi4aTSXrsNIAwx7Oijmr2kjmLGNRRjBYQSGS+6slYaIKDg4iioAVJhHZiVjL7DiCIIcezTq1Y0gCBHNYq0RdOKs4NgMYK1gBnGW0YQyBiMVZRXCzc3Nxaf1XqV1A5ZBo/2RBsmVzhE4uQjRNZDfghB0lHAEguDldD2GwhDDlDKf+XgLOIgZFQqgnk4RwBCKC8Vh9QSz4Odk8OwpnhWOCVh1HEDOJZln2O24gAAA=) format('woff2')}
+text{font:600 1em 'JetBrains Mono',monospace;font-variant-ligatures:none}
+@media (prefers-reduced-motion:no-preference){
+ .pop,.flip,.drop,.draw,.light,.rise,.spark{transform-box:fill-box;transform-origin:center;animation:pop 12s ease-out calc(var(--d,0s) - var(--phase)) infinite both}
+ .flip{animation-name:flip}.drop{animation-name:drop}.rise{animation-name:rise}
+ .draw{animation-name:draw;transform-origin:top}.light{animation-name:light}.spark{animation-name:spark}
+}
+@keyframes pop{0%,84%,100%{opacity:0;transform:scale(.12)}1.5%{opacity:1;transform:scale(1.08)}2.6%,81%{opacity:1;transform:scale(1)}}
+@keyframes rise{0%,84%,100%{opacity:0;transform:translateY(7px)}3%,81%{opacity:1;transform:none}}
+@keyframes flip{0%,84%,100%{opacity:0;transform:perspective(450px) rotateY(-89deg)}4%,81%{opacity:1;transform:none}}
+@keyframes drop{0%,84%,100%{opacity:0;transform:translateY(-24px)}1.8%,81%{opacity:1;transform:none}}
+@keyframes draw{0%,84%,100%{transform:scaleY(0)}4%,81%{transform:scaleY(1)}}
+@keyframes light{0%,84%,100%{opacity:0;transform:scale(.4)}2%,81%{opacity:1;transform:none}2%,9%,16%,81%{fill:var(--red)}12%{fill:var(--shine)}}
+@keyframes spark{0%,84%,100%{opacity:0}2%,81%{opacity:1}0%,6%{fill:var(--shine)}10%,81%{fill:var(--accent)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="-314" y="-32" width="628" height="122" rx="22" fill="#17131B" stroke="#3F2636" stroke-width="2"/>
+<g class="rise" style="--d:0.930s"><rect x="9" y="2" width="182" height="54" rx="11" fill="#17131B" stroke="#3F2636" stroke-width="1.5"/><path transform="translate(26.5 16)" d="M5 2h9l5 5v15H5z M14 2v6h5 M9 12h6 M9 16h6" stroke="#C2A7B5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="59.5" y="36" text-anchor="start" fill="#C2A7B5" style="font-size:19px">Case study</text></g>
+</svg>

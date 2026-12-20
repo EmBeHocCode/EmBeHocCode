@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="315" height="91" viewBox="0 0 315 91" role="img" style="--phase:2.4s;--red:#EA346A;--accent:#AA174D;--shine:#FFBCD2">
+<title>ZenoDigital — Demo soon (unavailable)</title>
+<style>@font-face{font-family:'JetBrains Mono';font-weight:600;src:url(data:font/woff2;base64,d09GMgABAAAAAAQQAA8AAAAAB8QAAAO2AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbHhwoBmA/U1RBVDYAVBEICoRMg34LEgABNgIkAxIEIAWEXgcgG1sGUVQw2sl+JmQqgxvLSmSoRUaL7GF73fVk7nG5oGyt/IwvwT/Psfe+96ODemk7nzdbg05sPBv5MFokCKL+p077k3imAAOpECd46TSYRl2wOCUL47w+w7gJAW+HlKVgpkRVEW1CV4qQov4HOC87cU39RfnOm2Q0w90omqKSMigKaARd5/NIH0aKzSa2YXrJg3TxTBBIAgAzMQkKE4G4piJI6629wBIE/AtAIG6MgzLxasbCo0FIASxRBuNp4IUO3wwN7E3XoAgrYMQocpm7WwG41xVJP39PYG5Yky7kvX8OF7+CLjqRKIMiBAxRzpyKIsDZxv1IBrEAccgCgAAYBEARlUARzQqQFGVBXbU8SJEvGuDAa+6a/XbYmvi/KvrKAIgCyAJi4AV8AEDwpll8e/wn0QKUl5ORIsboWOLpU/DaJ0/QfizxHKHOPUNRPP7sGYLMPX8+4iQJax+SRbcLsSdPRpC5R2j8AXCyyQVY3tzjcTms5RSNUufOoPFTzCV63tzzMebaIj6cxkKePOlPPEaE+PzhFKYE230T87qBzF3X9M+lERDm7EP3XEYXeF2FtZfUfdtoZA7a8epR87TW6K7LrjN68j7No9NjBrtVl62N+xvGQMiu9ai0k7YNNkCD6to6d+3krl6h8bxOTPojSXXLevJrS40b9NqLhtzfwDYHb8z6K+XwxbJ6M171WaoRKg2ttqPeg8Ub8/IOFB/qP1hyAAKrVwKdnAhR8qqmvbm2GydGfLEJlVcmX64ZBiGrzq3UTjriDkyDqrp6F0bZE4Drgjyq3dq4bpdKeUoX156GXJZ5mKOqlcQEqVyh7H9ZyZHjdezh5N7GpjZ3j4szRHTQa2Kcq9Uc8dqyYpOngT2ePNTa3Dk1QAAACABraPU77r2ZSDX9Z1GpPwB4e3Rij4p/9eDPp1H1v8KnQ/owb2D9cBqiTSD/ihUgfL663zWsQzOtTs0aAQJRl0RdEV68XIBBwgUByjHgWnkVUWZ+ES3tnRiw40B+cJoYUrdIDJsYJKRtqQgSJJUhKAOLbysLCvaRAnBBTaJwfgSXAR4ErynR6F9HzYgwkJKKcAkjzIiKkIgg+EmQwrykOtRr1cwjyiEMRwiKaEMKIon18AggOJD83Pp5hEUQSEFlFCQU5OSm+oyaORiPBHW35hXjhwtvEpRx0mXpNUgzlgnfgaeMgixSlentAJ5MjhvYKYw0zcNlq4Vd7C41pPCi4rx71XgRk5+LcZJwIQVILyhXegcWPiqfuv9RAAQAAAA=) format('woff2')}
+text{font:600 1em 'JetBrains Mono',monospace;font-variant-ligatures:none}
+@media (prefers-reduced-motion:no-preference){
+ .pop,.flip,.drop,.draw,.light,.rise,.spark{transform-box:fill-box;transform-origin:center;animation:pop 12s ease-out calc(var(--d,0s) - var(--phase)) infinite both}
+ .flip{animation-name:flip}.drop{animation-name:drop}.rise{animation-name:rise}
+ .draw{animation-name:draw;transform-origin:top}.light{animation-name:light}.spark{animation-name:spark}
+}
+@keyframes pop{0%,84%,100%{opacity:0;transform:scale(.12)}1.5%{opacity:1;transform:scale(1.08)}2.6%,81%{opacity:1;transform:scale(1)}}
+@keyframes rise{0%,84%,100%{opacity:0;transform:translateY(7px)}3%,81%{opacity:1;transform:none}}
+@keyframes flip{0%,84%,100%{opacity:0;transform:perspective(450px) rotateY(-89deg)}4%,81%{opacity:1;transform:none}}
+@keyframes drop{0%,84%,100%{opacity:0;transform:translateY(-24px)}1.8%,81%{opacity:1;transform:none}}
+@keyframes draw{0%,84%,100%{transform:scaleY(0)}4%,81%{transform:scaleY(1)}}
+@keyframes light{0%,84%,100%{opacity:0;transform:scale(.4)}2%,81%{opacity:1;transform:none}2%,9%,16%,81%{fill:var(--red)}12%{fill:var(--shine)}}
+@keyframes spark{0%,84%,100%{opacity:0}2%,81%{opacity:1}0%,6%{fill:var(--shine)}10%,81%{fill:var(--accent)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="-314" y="-32" width="628" height="122" rx="22" fill="#FAFAFA" stroke="#EED8E1" stroke-width="2"/>
+<g class="rise" style="--d:0.930s"><rect x="9" y="2" width="171" height="54" rx="11" fill="#FAFAFA" stroke="#EED8E1" stroke-width="1.5"/><path transform="translate(26.700000000000003 16)" d="M14 4a6 6 0 0 0-6 8L2 18l4 4 6-6a6 6 0 0 0 8-7l-4 4-5-5z" stroke="#745665" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="59.7" y="36" text-anchor="start" fill="#745665" style="font-size:19px">Demo soon</text></g>
+</svg>
