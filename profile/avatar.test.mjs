@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import sharp from 'sharp';
-import { drawAvatar, fetchAvatar } from './avatar.mjs';
+import { avatarPixels, drawAvatar, fetchAvatar } from './avatar.mjs';
 import { themes } from './svg.mjs';
 
 const pngResponse = bytes => new Response(bytes, { headers: { 'Content-Type': 'image/png' } });
@@ -25,19 +25,40 @@ test('public avatar request preserves the entire source and pads non-square imag
   assert.equal((await pixel(avatar,256,392))[3],0);
 });
 
-test('avatar is embedded once and rendered in full color under the circular mask', async () => {
-  const image = await sharp({create:{width:128,height:128,channels:3,background:'#1177cc'}})
-    .png().toBuffer();
-  for (const palette of Object.values(themes)) {
-    const body = drawAvatar(image,palette);
-    assert.equal(body.split('data:image/png;base64,').length,2);
-    assert.match(body,/prefers-reduced-motion:no-preference/);
-    assert.match(body,/class="avatar-tile" opacity="0"/);
-    assert.doesNotMatch(body,/https?:/);
-    const source = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="420" height="420">${body}</svg>`);
-    assert.deepEqual(await pixel(source,212,210),[17,119,204,255]);
-    assert.equal((await pixel(source,80,80))[3],0);
+test('both themes draw permanent 40 by 40 square portraits with all seven tones', async () => {
+  const ramp=Buffer.from(Array.from({length:1600},(_,i)=>Math.round((i%40)*255/39)));
+  const image=await sharp(ramp,{raw:{width:40,height:40,channels:1}}).png().toBuffer();
+  const tones=await avatarPixels(image);
+  assert.equal(tones.length,1600);
+  assert.deepEqual([...new Set(tones)],[0,1,2,3,4,5,6]);
+  for (const p of Object.values(themes)) {
+    const body=drawAvatar(tones,p);
+    assert.match(body,/^<g id="avatar-grid">/);
+    assert.equal(body.match(/<rect /g).length,1600);
+    assert.equal(body.match(/class="rise"/g).length,79);
+    assert.equal(new Set(body.match(/fill="#[0-9A-F]{6}"/g)).size,7);
+    assert.doesNotMatch(body,/<image|<circle|clip-path|base64|https?:/);
+    // Endpoints of the complete source frame must survive in all four corners.
+    const source=Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="420" height="420">${body}</svg>`);
+    for(const y of [44,375]) {
+      const [left,right]=await Promise.all([pixel(source,46,y),pixel(source,377,y)]);
+      assert.equal(left[3],255);
+      assert.equal(right[3],255);
+      assert.ok(left[0]<right[0]);
+    }
   }
+});
+
+test('flat backgrounds and transparency are empty, enclosed highlights remain', async () => {
+  const input=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40">'+
+    '<rect width="40" height="40" fill="white"/><rect x="5" y="5" width="30" height="30" fill="black"/>'+
+    '<rect x="16" y="16" width="8" height="8" fill="white"/></svg>');
+  const tones=await avatarPixels(input);
+  assert.equal(tones[0],-1);
+  assert.equal(tones[10*40+10],0);
+  assert.equal(tones[20*40+20],6);
+  const blank=await sharp({create:{width:40,height:40,channels:4,background:'#0000'}}).png().toBuffer();
+  assert.ok((await avatarPixels(blank)).every(t=>t===-1));
 });
 
 test('invalid names, failed requests and non-image responses are rejected', async () => {

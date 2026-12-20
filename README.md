@@ -9,16 +9,16 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img width="100%" src="profile/cards/stack-light.svg" alt="Tools — Next.js, React, TypeScript, Tailwind CSS, Bun, Node.js, Python, PHP"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img width="100%" src="profile/cards/stack-light.svg" alt="Tools — Next.js, Node.js, Java, PHP, CSS, Python"></picture>
 </p>
 
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img width="49%" src="profile/cards/stats-light.svg" alt="Commits 56, PRs 0, Issues 0, Stars 2, Repos 23. Commits, PRs and issues cover the past year. Stars and repos cover public repositories."></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img width="49%" src="profile/cards/languages-light.svg" alt="Languages by bytes — JavaScript 38%, TypeScript 30%, PHP 14%, Roff 7%, Python 4%, Other 7%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img width="49%" src="profile/cards/languages-light.svg" alt="Estimated personal language focus — Java 52%, C# 16%, JavaScript 12%, PHP 8%, Python 7%, CSS 5%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img width="100%" src="profile/cards/streak-light.svg" alt="Contributions 82 (Dec 21, 2025 – Dec 20, 2026). Current streak 0d (No active days). Longest streak 3d (Mar 5 – Mar 7, 2026)"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img width="100%" src="profile/cards/streak-light.svg" alt="Contributions 271 (Dec 21, 2025 – Dec 20, 2026). Current streak 0d (No current streak). Longest streak 10d (Nov 29 – Dec 8, 2026)"></picture>
 </p>
 
 <p align="center">

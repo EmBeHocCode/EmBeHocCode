@@ -5,7 +5,8 @@
   "location": "Ho Chi Minh City, Vietnam",
   "portfolio": "https://bio.mieowparadise.io.vn/#about",
   "timeZone": "Asia/Ho_Chi_Minh",
-  "stack": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Bun", "Node.js", "Python", "PHP"],
+  "stack": ["Next.js", "Node.js", "Java", "PHP", "CSS", "Python"],
+  "languageFocus": { "Java": 52, "C#": 16, "JavaScript": 12, "PHP": 8, "Python": 7, "CSS": 5 },
   "projects": [
     {
       "name": "mieow-bio",

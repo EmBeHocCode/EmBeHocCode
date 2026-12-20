@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { canvas, xml } from './svg.mjs';
-import { fetchAvatar } from './avatar.mjs';
+import { fetchAvatar, avatarPixels } from './avatar.mjs';
 import { fetchActivity } from './activity.mjs';
 import * as draw from './cards.mjs';
 import { projectHeading, project, projectAction } from './projects.mjs';
@@ -14,12 +14,14 @@ try { data=await json('data/github.json'); }
 catch (err) { if (err.code!=='ENOENT') throw err; }
 const sample = !data || data.username!==config.username;
 if (sample) data=await json('sample.json');
-// In a local no-token preview only the three statistical cards need sample
-// values. The avatar and recent commits are available publicly via REST.
+// The local preview can still use the public avatar and real commits without a token.
 const [avatar,recent] = await Promise.all([
   data.avatar ? Buffer.from(data.avatar,'base64') : fetchAvatar(config.username),
   data.recent ?? fetchActivity(config.username),
 ]);
+const portrait=await avatarPixels(avatar);
+const sampleIds = new Set(['stats','streak']);
+if (!config.languageFocus) sampleIds.add('languages');
 const projectRows = [];
 for (let start=0;start<config.projects.length;start+=2) {
   const tops=[], actions=[];
@@ -33,10 +35,10 @@ for (let start=0;start<config.projects.length;start+=2) {
   projectRows.push(tops,actions);
 }
 const rows = [
-  [['header', c=>draw.header(c,config,avatar),config.portfolio]],
+  [['header', c=>draw.header(c,config,portrait),config.portfolio]],
   [['about', c=>draw.about(c,config,recent)]],
   [['stack', c=>draw.stack(c,config)]],
-  [['stats', c=>draw.stats(c,data,sample)],['languages', c=>draw.languages(c,data,sample)]],
+  [['stats', c=>draw.stats(c,data,sample)],['languages', c=>draw.languages(c,data,sample,config.languageFocus)]],
   [['streak', c=>draw.streak(c,data,sample)]],
   [['projects', projectHeading]],
   ...projectRows,
@@ -56,7 +58,7 @@ for (const row of rows) {
     for (const theme of ['light','dark']) {
       const c = canvas(theme);
       const card = drawCard(c);
-      if (sample && ['stats','languages','streak'].includes(id)) card.alt='Sample data — '+card.alt;
+      if (sample && sampleIds.has(id)) card.alt='Sample data — '+card.alt;
       alt = card.alt;
       await writeFile(here(`cards/${id}-${theme}.svg`),await c.svg(card));
     }

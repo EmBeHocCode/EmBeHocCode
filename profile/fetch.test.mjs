@@ -21,7 +21,7 @@ test('collects all repository and language pages, preserving zero counts and Git
       followers: { totalCount: 9 },
       contributionsCollection: {
         totalCommitContributions: 11, totalPullRequestContributions: 3, totalIssueContributions: 0,
-        contributionCalendar: { weeks: [
+        contributionCalendar: { totalContributions:6, weeks: [
           { contributionDays: [{ date: '2025-01-04', contributionCount: 0, contributionLevel: 'NONE' }] },
           { contributionDays: [{ date: '2025-01-05', contributionCount: 6, contributionLevel: 'FOURTH_QUARTILE' }] },
         ] },
@@ -50,7 +50,7 @@ test('collects all repository and language pages, preserving zero counts and Git
     { login: 'example', after: 'R', first: false },
   ]);
   assert.deepEqual(profile, {
-    username: 'example', commits: 11, prs: 3, issues: 0, stars: 5, repos: 2, followers: 9,
+    username: 'example', totalContributions:6, commits: 11, prs: 3, issues: 0, stars: 5, repos: 2, followers: 9,
     languages: { CSS: 35, HTML: 40 },
     days: [{ date: '2025-01-04', count: 0, level: 0 }, { date: '2025-01-05', count: 6, level: 4 }], recent: [],
   });

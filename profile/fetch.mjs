@@ -34,6 +34,7 @@ const profileQuery = `
         totalPullRequestContributions
         totalIssueContributions
         contributionCalendar {
+          totalContributions
           weeks { contributionDays { date contributionCount contributionLevel } }
         }
       }
@@ -121,6 +122,7 @@ export async function fetchProfile(username, token, request = fetch) {
   );
   return {
     username,
+    totalContributions:activity.contributionCalendar.totalContributions,
     commits: activity.totalCommitContributions,
     prs: activity.totalPullRequestContributions,
     issues: activity.totalIssueContributions,

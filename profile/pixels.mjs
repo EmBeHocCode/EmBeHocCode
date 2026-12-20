@@ -25,7 +25,7 @@ export function nameGrid(name,p) {
   const start = (cols-(letters.length*6-1))/2;
   let seed = 246;
   const random = () => ((seed = (Math.imul(seed,1664525)+1013904223)>>>0)/2**32);
-  let graph = '', lit = '';
+  let graph = '', lit = '', mask = '';
   for (let x=0; x<cols; x++) {
     let column = '', lights = '';
     const index = x-start, letter = letters[Math.floor(index/6)];
@@ -34,12 +34,34 @@ export function nameGrid(name,p) {
       const active = letter && index%6<5 && (font[letter][y] & (16>>(index%6)));
       const roll = random();
       column += square(a,b,size,p.cells[roll<.68?0:roll<.93?1:2],step*.13);
+      mask += square(a,b,size,'white',step*.13);
       if (active) lights += square(a,b,size,'inherit',step*.13);
     }
     graph += motion(column,.012*x,'rise');
-    if (lights) lit += motion(lights,.34+x/cols*1.14,'light');
+    if (lights) lit += motion(lights,.34+x/cols*1.14);
   }
-  return graph + `<g fill="${p.cells[3]}">${lit}</g>`;
+  // Move the highlight across the actual square shapes, keeping the gutters
+  // clear. Both ends rest outside the grid during the build and clear phases.
+  const sweep=`<defs>
+<clipPath id="name-cells">${mask}</clipPath>
+<linearGradient id="white-glint" x1="0" y1="0" x2="1" y2=".28">
+  <stop stop-color="#FFFFFF" stop-opacity="0"/>
+  <stop offset=".32" stop-color="#FFFFFF" stop-opacity=".24"/>
+  <stop offset=".5" stop-color="#FFFFFF" stop-opacity=".98"/>
+  <stop offset=".68" stop-color="#FFFFFF" stop-opacity=".24"/>
+  <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+</linearGradient></defs>
+<style>
+@media (prefers-reduced-motion:no-preference){
+ #meow-glint{animation:white-sweep 12s ease-in-out infinite}
+}
+@keyframes white-sweep{
+ 0%,14%,48%,49%,81%,100%{transform:translateX(0)}
+ 30%,31%,64%,65%{transform:translateX(1080px)}
+}
+</style>
+<g clip-path="url(#name-cells)"><rect id="meow-glint" x="164" y="70" width="246" height="226" fill="url(#white-glint)"/></g>`;
+  return graph + `<g fill="${p.cells[3]}">${lit}</g>` + sweep;
 }
 
 const sprites = {

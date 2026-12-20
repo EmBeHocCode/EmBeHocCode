@@ -91,6 +91,14 @@ ${body}
 const logoMap = new Map(Object.values(icons).filter(i=>i?.path)
   .flatMap(i=>[[i.title.toLowerCase(),i.path],[i.slug,i.path]]));
 export function logo(name,x,y,size,color) {
+  if (name==='Java') {
+    // Simple Icons no longer distributes the Java cup.
+    return `<g transform="translate(${x} ${y}) scale(${size/32})" fill="none" stroke="${color}" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">
+      <path d="M18 1c1 4-10 5-5 10l3 3M22 5c-8 3-6 6-4 8"/>
+      <path d="M11 14c-9 1-7 4 1 4 4 0 8-.6 10-1M8 18l2 6c1 3 11 3 12 0l1-6M23 17c6-3 8 4 1 5"/>
+      <path d="M6 25c-7 3 3 4 11 4 4 0 8-.5 10-2M14 31c6 0 12-.6 15-2"/>
+    </g>`;
+  }
   const path = logoMap.get(name.toLowerCase());
   const fallback = name.toLowerCase()==='email'
     ? 'M2 4h20v16H2z M2 5l10 8 10-8'
