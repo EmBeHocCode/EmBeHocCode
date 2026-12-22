@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img width="100%" src="profile/cards/about-light.svg" alt="Recent public commits — 969062e EmBeHocCode / main — Restore pixel avatar, sweep the name and match the GitHub calendar (21 Dec 2026 03:47 GMT+7). ba68077 bio.mieowparadise / main — Move Bio frontend and Admin API hosting back to Azure (14 Dec 2026 14:47 GMT+7). beab38b Qu-n-Tr-Chu-i-Cung-ng / main — Update README.md (07 Dec 2026 18:56 GMT+7). 019c659 Qu-n-Tr-Chu-i-Cung-ng / main — Add supply chain outline and TikTok Shop research (07 Dec 2026 18:52 GMT+7). 80d6ae8 english-practice / main — Add beginner vocabulary, grammar, pronunciation and sentence practice (06 Dec 2026 04:54 GMT+7). 9692d4d english-practice / main — Set up bilingual learning foundation and verified Pages deployment (06 Dec 2026 04:27 GMT+7)"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img width="100%" src="profile/cards/about-light.svg" alt="Recent public commits — ba68077 bio.mieowparadise / main — Move Bio frontend and Admin API hosting back to Azure (14 Dec 2026 14:47 GMT+7). beab38b Qu-n-Tr-Chu-i-Cung-ng / main — Update README.md (07 Dec 2026 18:56 GMT+7). 019c659 Qu-n-Tr-Chu-i-Cung-ng / main — Add supply chain outline and TikTok Shop research (07 Dec 2026 18:52 GMT+7). 80d6ae8 english-practice / main — Add beginner vocabulary, grammar, pronunciation and sentence practice (06 Dec 2026 04:54 GMT+7). 9692d4d english-practice / main — Set up bilingual learning foundation and verified Pages deployment (06 Dec 2026 04:27 GMT+7). 77f8f04 bio.mieowparadise / main — Brighten nebula highlights and reveal dim details (04 Dec 2026 02:05 GMT+7)"></picture>
 </p>
 
 <p align="center">
@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img width="100%" src="profile/cards/streak-light.svg" alt="Contributions 271 (Dec 21, 2025 – Dec 21, 2026). Current streak 0d (No current streak). Longest streak 10d (Nov 29 – Dec 8, 2026)"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img width="100%" src="profile/cards/streak-light.svg" alt="Contributions 272 (Dec 21, 2025 – Dec 22, 2026). Current streak 1d (Dec 22, 2026). Longest streak 10d (Nov 29 – Dec 8, 2026)"></picture>
 </p>
 
 <p align="center">
