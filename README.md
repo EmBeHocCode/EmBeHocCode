@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img width="100%" src="profile/cards/about-light.svg" alt="Recent public commits — 558a270 EmBeHocCode / main — Match featured project cards and actions to the portfolio (21 Dec 2026 03:27 GMT+7). 7b75190 EmBeHocCode / main — Retry profile updates when another workflow advances the branch (21 Dec 2026 03:17 GMT+7). 5ac3bdc EmBeHocCode / main — Sync GitHub avatar and public commit activity in a rose profile theme (21 Dec 2026 03:16 GMT+7). ba68077 bio.mieowparadise / main — Move Bio frontend and Admin API hosting back to Azure (14 Dec 2026 14:47 GMT+7). beab38b Qu-n-Tr-Chu-i-Cung-ng / main — Update README.md (07 Dec 2026 18:56 GMT+7). 019c659 Qu-n-Tr-Chu-i-Cung-ng / main — Add supply chain outline and TikTok Shop research (07 Dec 2026 18:52 GMT+7)"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img width="100%" src="profile/cards/about-light.svg" alt="Recent public commits — a134a92 Bot-MeowBibi / main — Publish verified ticket and catalog sources with offline instructor c… (23 Dec 2026 22:32 GMT+7). 09e8502 TranKyLoanThe / main — Update README.md (23 Dec 2026 22:17 GMT+7). 9021b07 vynx / main — Complete Vynx web source handover with catalog, admin reports, ticket… (23 Dec 2026 22:04 GMT+7). 2a908f0 vynx / main — Apply server-verified coupons to VPS and Hosting checkout and preorders (23 Dec 2026 20:47 GMT+7). 8a4b1ac Bot-MeowBibi / main — feat(cpanel): publish the signed internal chat bridge, isolated tests… (22 Dec 2026 03:37 GMT+7). 2598bf6 vynx / codex/cpanel-dynamic-monitor-20261213 — feat(cpanel): ground follow-up reports in role-checked customer, orde… (22 Dec 2026 03:35 GMT+7)"></picture>
 </p>
 
 <p align="center">
@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img width="49%" src="profile/cards/stats-light.svg" alt="Commits 56, PRs 0, Issues 0, Stars 2, Repos 23. Commits, PRs and issues cover the past year. Stars and repos cover public repositories."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img width="49%" src="profile/cards/stats-light.svg" alt="Commits 122, PRs 0, Issues 0, Stars 3, Repos 26. Commits, PRs and issues cover the past year. Stars and repos cover public repositories."></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img width="49%" src="profile/cards/languages-light.svg" alt="Estimated personal language focus — Java 52%, C# 16%, JavaScript 12%, PHP 8%, Python 7%, CSS 5%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img width="100%" src="profile/cards/streak-light.svg" alt="Contributions 272 (Dec 21, 2025 – Dec 23, 2026). Current streak 1d (Dec 22, 2026). Longest streak 10d (Nov 29 – Dec 8, 2026)"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img width="100%" src="profile/cards/streak-light.svg" alt="Contributions 275 (Dec 21, 2025 – Dec 23, 2026). Current streak 2d (Dec 22 – Dec 23, 2026). Longest streak 10d (Nov 29 – Dec 8, 2026)"></picture>
 </p>
 
 <p align="center">
